@@ -11,7 +11,8 @@ RUN mvn -q package -DskipTests
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /app/target/task-manager-*.jar app.jar
-# Free hosting tiers have ~512 MB RAM; cap the heap so the JVM fits
-ENV JAVA_OPTS="-Xmx350m -XX:+UseSerialGC"
+# Free hosting tiers have ~512 MB RAM and a fraction of a CPU: cap the heap so the JVM fits,
+# and use only the fast C1 JIT compiler, which roughly halves startup time on a slow CPU
+ENV JAVA_OPTS="-Xmx350m -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
 EXPOSE 8080
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
