@@ -3,9 +3,14 @@ name: Keep live demo awake
 # Render's free plan puts the app to sleep after 15 minutes without traffic,
 # and waking it up takes about a minute. Pinging the health endpoint every
 # 10 minutes keeps it awake so visitors get an instant page load.
+#
+# Only in the daytime: Render's 750 free hours a month are shared by ALL free
+# services (task-manager and JobTrail). Pinging 24/7 would use ~744 hours alone,
+# and going over suspends every free service until next month.
+# GitHub cron uses UTC: 13:00-04:59 UTC = 7 AM-11 PM Central (CST), about 16 h/day (~500 h/month).
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/10 13-23,0-4 * * *"
   workflow_dispatch:
 
 jobs:
