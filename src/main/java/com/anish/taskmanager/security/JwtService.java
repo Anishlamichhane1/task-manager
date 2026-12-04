@@ -3,12 +3,14 @@ package com.anish.taskmanager.security;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
@@ -27,10 +29,25 @@ public class JwtService {
     private final SecretKey key;
     private final Duration expiration;
 
-    public JwtService(@Value("${app.jwt.secret}") String base64Secret,
+    public JwtService(@Value("${app.jwt.secret}") String secret,
                       @Value("${app.jwt.expiration-minutes}") long expirationMinutes) {
-        this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(base64Secret));
+        if (secret == null || secret.length() < 32) {
+            throw new IllegalStateException("JWT_SECRET must be at least 32 characters long");
+        }
+        this.key = Keys.hmacShaKeyFor(sha256(secret));
         this.expiration = Duration.ofMinutes(expirationMinutes);
+    }
+
+    /**
+     * Turns any secret text into a 256-bit HMAC key. Hashing means the secret can be
+     * any long random string (base64 or not) and the key is always the right size.
+     */
+    private static byte[] sha256(String secret) {
+        try {
+            return MessageDigest.getInstance("SHA-256").digest(secret.getBytes(StandardCharsets.UTF_8));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public String generateToken(String email) {
