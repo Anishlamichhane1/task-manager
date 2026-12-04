@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <h1>Task Manager</h1>
+    <div id="user-area" class="hidden">
+        <span id="user-name"></span>
+        <button id="logout-btn" class="link-btn">Log out</button>
+    </div>
+</header>
+
+<main>
+    <!-- ===== Login / register ===== -->
+    <section id="auth-view" class="card narrow">
+        <div class="tabs">
+            <button class="tab active" data-mode="login">Log in</button>
+            <button class="tab" data-mode="register">Sign up</button>
+        </div>
+        <form id="auth-form">
+            <label id="name-field" class="hidden">Name
+                <input type="text" name="name" maxlength="60">
+            </label>
+            <label>Email
+                <input type="email" name="email" required maxlength="100">
+            </label>
+            <label>Password
+                <input type="password" name="password" required minlength="8" maxlength="72">
+            </label>
+            <button type="submit" id="auth-submit">Log in</button>
+            <p id="auth-error" class="error"></p>
+        </form>
+    </section>
+
+    <!-- ===== Tasks ===== -->
+    <section id="tasks-view" class="hidden">
+        <div class="summary">
+            <div class="stat"><span id="stat-todo">0</span>To do</div>
+            <div class="stat"><span id="stat-progress">0</span>In progress</div>
+            <div class="stat"><span id="stat-done">0</span>Done</div>
+            <div class="stat overdue"><span id="stat-overdue">0</span>Overdue</div>
+        </div>
+
+        <form id="task-form" class="card">
+            <h2 id="form-title">New task</h2>
+            <input type="hidden" name="id">
+            <label>Title
+                <input type="text" name="title" required maxlength="120">
+            </label>
+            <label>Description
+                <textarea name="description" rows="2" maxlength="1000"></textarea>
+            </label>
+            <div class="row">
+                <label>Deadline
+                    <input type="date" name="dueDate">
+                </label>
+                <label>Priority
+                    <select name="priority">
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM" selected>Medium</option>
+                        <option value="HIGH">High</option>
+                    </select>
+                </label>
+                <label>Status
+                    <select name="status">
+                        <option value="TODO">To do</option>
+                        <option value="IN_PROGRESS">In progress</option>
+                        <option value="DONE">Done</option>
+                    </select>
+                </label>
+            </div>
+            <div class="row">
+                <button type="submit" id="task-submit">Add task</button>
+                <button type="button" id="cancel-edit" class="secondary hidden">Cancel</button>
+            </div>
+            <p id="task-error" class="error"></p>
+        </form>
+
+        <div class="toolbar">
+            <label>Show
+                <select id="filter">
+                    <option value="ALL">All</option>
+                    <option value="TODO">To do</option>
+                    <option value="IN_PROGRESS">In progress</option>
+                    <option value="DONE">Done</option>
+                    <option value="OVERDUE">Overdue</option>
+                    <option value="DUE_THIS_WEEK">Due this week</option>
+                </select>
+            </label>
+            <label>Sort by
+                <select id="sort">
+                    <option value="">Deadline</option>
+                    <option value="priority">Priority</option>
+                    <option value="created">Newest</option>
+                    <option value="title">Title</option>
+                </select>
+            </label>
+        </div>
+
+        <ul id="task-list"></ul>
+        <p id="empty-msg" class="muted hidden">No tasks here yet.</p>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
