@@ -2,7 +2,7 @@
 
 A full-stack task manager with a REST API built on **Java 17 / Spring Boot 3**, **PostgreSQL**, and **JWT authentication**, plus a lightweight vanilla JavaScript frontend. Users sign up, log in, and manage their own tasks with deadlines, priorities, and statuses. Overdue tasks are flagged automatically.
 
-**Live demo:** https://YOUR-APP.onrender.com  <!-- replace after deploying -->
+**Live demo:** https://anish-task-manager.onrender.com
 
 > The free hosting tier sleeps when idle, so the first request can take ~30–60 seconds to wake up.
 
